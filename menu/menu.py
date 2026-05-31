@@ -67,8 +67,7 @@ def run_menu(screen, events):
                     return "level_2"  
                 
                 elif nivel3_zone.collidepoint(mouse_pos):
-                    pass
-                    # return "level_3"
+                    return "level_3"
 
 
     # =====================

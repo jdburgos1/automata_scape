@@ -13,8 +13,6 @@ discovered_states = []
 interruptoresOrden = ["rojo", "azul", "verde"]
 interruptoresUsuario = []
 
-
-
 # -------------------------------------------------------------------
 # -------------- Tamaño de la ventana y áreas de juego --------------
 # -------------------------------------------------------------------
@@ -497,8 +495,6 @@ def run_level_2(screen, events):
     elif current_scene == "mainRoom_sobreSinTarjeta_image":
         screen.blit(mainRoom_sobreSinTarjeta_image, (AUTOMATA_WIDTH, 0))
         
-      
-    # escena puerta abierta, cofres, fin
     
     # ------------------------ escena sala 1 ------------------------
     elif current_scene == "sala1_escena1_image":

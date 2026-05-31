@@ -252,10 +252,7 @@ def run_level_1(screen, events):
     elif current_scene == "felicidades":
         screen.blit(felicidades, (AUTOMATA_WIDTH, 0))
         screen.blit(automata_final, (0, 0))
-    
-    elif current_scene == "felicidades":
-        return "menu" # Volver al menu principal después de ganar
-        
+
         
     # Dibujo del Automata (si se ha descubierto algún estado)
     if len(player_sequence) == 0:

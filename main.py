@@ -2,6 +2,7 @@ import pygame
 import sys
 
 from levels.level_2 import run_level_2
+from levels.level_3 import run_level_3
 from menu.menu import run_menu
 from levels.level_1 import run_level_1
 
@@ -58,6 +59,13 @@ while running:
     elif current_game_state == "level_2":
 
         new_state = run_level_2(screen, events)
+        
+        if new_state is not None:
+            current_game_state = new_state
+    
+    elif current_game_state == "level_3":
+
+        new_state = run_level_3(screen, events)
         
         if new_state is not None:
             current_game_state = new_state
