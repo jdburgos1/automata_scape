@@ -24,6 +24,9 @@ menu_background = pygame.transform.scale(menu_background,(WIDTH, HEIGHT))
 menu_niveles = pygame.image.load("assets/menu/menu_niveles.png")
 menu_niveles = pygame.transform.scale(menu_niveles,(WIDTH, HEIGHT))
 
+creditos_image = pygame.image.load("assets/menu/creditos.png")
+creditos_image = pygame.transform.scale(creditos_image,(WIDTH, HEIGHT))
+
 # Crear zonas interactivas para los botones
 jugar_zone = pygame.Rect(580, 290, 240, 60)
 salir_zone = pygame.Rect(580, 380, 240, 60)
@@ -31,6 +34,8 @@ salir_zone = pygame.Rect(580, 380, 240, 60)
 nivel1_zone = pygame.Rect(580, 290, 240, 60)
 nivel2_zone = pygame.Rect(580, 380, 240, 60)
 nivel3_zone = pygame.Rect(580, 470, 240, 60)
+
+creditos_zone = pygame.Rect(580, 560, 240, 60)
 
 
 # ejecutar el MENU
@@ -68,6 +73,12 @@ def run_menu(screen, events):
                 
                 elif nivel3_zone.collidepoint(mouse_pos):
                     return "level_3"
+                
+                elif creditos_zone.collidepoint(mouse_pos):
+                    current_scene = "creditos_image"
+                    
+            elif current_scene == "creditos_image":
+                current_scene = "menu_niveles"
 
 
     # =====================
@@ -95,7 +106,12 @@ def run_menu(screen, events):
             hovering = True
         elif nivel3_zone.collidepoint(mouse_pos):
             hovering = True
+        if creditos_zone.collidepoint(mouse_pos):
+            hovering = True
         screen.blit(menu_niveles, (0, 0))
+        
+    elif current_scene == "creditos_image":
+        screen.blit(creditos_image, (0, 0))
 
     # Cursor
     if hovering:

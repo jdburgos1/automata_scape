@@ -153,6 +153,7 @@ def dibujar_automata_actual():
     else:
         # Si algo sale raro, al menos muestra q0 o el último seguro
         screen.blit(automata_q0_image, (0, 0))
+    
         
         
 # -------------------------------------------------------
@@ -305,6 +306,92 @@ def usar_valvula_azul():
 
     return None
 
+
+def dibujar_pila_visual():
+    # Coordenadas base de la pila
+    pila_x = 120
+    pila_y_base = 740
+
+    celda_ancho = 96
+    celda_alto = 36
+
+    # Como máximo tu pila tendrá 3 elementos
+    max_celdas = 3
+
+    # Colores
+    color_borde = (255, 255, 255)
+    color_fondo = (30, 30, 45)
+    color_celda = (65, 105, 225)
+    color_texto = (30, 30, 45)
+    color_titulo = (30, 30, 45)
+
+    # Fuente
+    font_pila_titulo = pygame.font.SysFont("arial", 22, bold=True)
+    font_pila_texto = pygame.font.SysFont("arial", 24, bold=True)
+    font_pila_info = pygame.font.SysFont("arial", 18)
+
+    # Título
+    titulo = font_pila_titulo.render("PILA", True, color_titulo)
+    screen.blit(titulo, (pila_x + 22, pila_y_base - 155))
+
+    # Marco exterior de la pila
+    pygame.draw.rect(
+        screen,
+        color_borde,
+        (pila_x - 4, pila_y_base - max_celdas * celda_alto - 4, celda_ancho + 8, max_celdas * celda_alto + 8),
+        2,
+        border_radius=8
+    )
+
+    # Fondo interno
+    pygame.draw.rect(
+        screen,
+        color_fondo,
+        (pila_x, pila_y_base - max_celdas * celda_alto, celda_ancho, max_celdas * celda_alto),
+        border_radius=6
+    )
+
+    # Dibujar celdas vacías
+    for i in range(max_celdas):
+        y = pila_y_base - (i + 1) * celda_alto
+
+        pygame.draw.rect(
+            screen,
+            (55, 55, 70),
+            (pila_x, y, celda_ancho, celda_alto),
+            1,
+            border_radius=4
+        )
+
+    # Dibujar elementos reales de la pila
+    for i, simbolo in enumerate(pila):
+        y = pila_y_base - (i + 1) * celda_alto
+
+        pygame.draw.rect(
+            screen,
+            color_celda,
+            (pila_x + 3, y + 3, celda_ancho - 6, celda_alto - 6),
+            border_radius=6
+        )
+
+        texto = font_pila_texto.render(simbolo, True, color_texto)
+        texto_rect = texto.get_rect(center=(pila_x + celda_ancho // 2, y + celda_alto // 2))
+        screen.blit(texto, texto_rect)
+
+    # Línea de base
+    pygame.draw.line(
+        screen,
+        color_borde,
+        (pila_x - 10, pila_y_base + 4),
+        (pila_x + celda_ancho + 10, pila_y_base + 4),
+        3
+    )
+
+    # Mostrar secuencia actual
+    secuencia = "".join(player_sequence) if player_sequence else "vacía"
+    texto_sec = font_pila_info.render(f"Entrada: {secuencia}", True, color_texto)
+    screen.blit(texto_sec, (pila_x - 18, pila_y_base + 14))
+
 # -----------------------------------------------
 # -------------- Ejecutar el nivel --------------
 # ----------------------------------------------
@@ -398,6 +485,9 @@ def run_level_3(screen, events):
     # -------------- Pantalla del automata --------------
     dibujar_automata_actual()
     
+    dibujar_pila_visual()
+    
+    
     mouse_pos = pygame.mouse.get_pos()
     hovering = False
     
@@ -453,15 +543,7 @@ def run_level_3(screen, events):
         if backMenu_zone.collidepoint(mouse_pos):
             hovering = True
         screen.blit(gameOver_image, (0, 0))
-        
-        
-    # ------------------------------------------------------------
-    # ------------------- Dibujar el automata --------------------
-    # ------------------------------------------------------------
-    
-    
-    #if len(discovered_states) == 0:
-     #
+
      
     # -----------------------------------------------
     # ------------------- Cursor --------------------
